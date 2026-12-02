@@ -216,6 +216,8 @@ modules:
           path: patches/fuse-closefrom.patch
         - type: patch
           path: patches/fuse-install.patch
+        - type: patch
+          path: patches/fuse-fix-aarch64-build.patch
     ########################
     - name: xdgutils-cpp
       buildsystem: cmake
