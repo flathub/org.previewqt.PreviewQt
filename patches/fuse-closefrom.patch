@@ -1,0 +1,22 @@
+diff --git a/util/ulockmgr_server.c b/util/ulockmgr_server.c
+index 273c7d92..305b3a8f 100644
+--- a/util/ulockmgr_server.c
++++ b/util/ulockmgr_server.c
+@@ -124,7 +124,7 @@ static int receive_message(int sock, void *buf, size_t buflen, int *fdp,
+ 	return res;
+ }
+ 
+-static int closefrom(int minfd)
++static int fuse_closefrom(int minfd)
+ {
+ 	DIR *dir = opendir("/proc/self/fd");
+ 	if (dir) {
+@@ -384,7 +384,7 @@ int main(int argc, char *argv[])
+ 		dup2(nullfd, 1);
+ 	}
+ 	close(3);
+-	closefrom(5);
++	fuse_closefrom(5);
+ 	while (1) {
+ 		char c;
+ 		int sock;
